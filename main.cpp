@@ -3,6 +3,6 @@ using namespace std;
 
 int main()
 {
-	cout << "Ô­ÉñÅ£±Æ" << endl;
+	cout << "Genshin Impact nb" << endl;
 	return 0; 
 }
