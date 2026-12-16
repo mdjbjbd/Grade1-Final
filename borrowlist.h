@@ -15,17 +15,10 @@ struct BorrowNode
     BorrowNode* next;
 };
 
-class BorrowList
-{
-private:
-    BorrowNode* head;
+void addRecord(BorrowNode*& head, BorrowNode record);
 
-public:
-    BorrowList();
+void displayAll(BorrowNode* head);
 
-    bool addRecord(const BorrowNode& record);
-
-    void displayAll() const;
-};
+BorrowNode* findRecord(BorrowNode* head, std::string id);
 
 #endif
