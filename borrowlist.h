@@ -21,4 +21,10 @@ void displayAll(BorrowNode* head);
 
 BorrowNode* findRecord(BorrowNode* head, std::string id);
 
+bool updateRecord(BorrowNode* head, std::string id, std::string newBorrower);
+
+bool deleteRecord(BorrowNode*& head, std::string id);
+
+void clearList(BorrowNode*& head);
+
 #endif

@@ -49,3 +49,48 @@ BorrowNode* findRecord( BorrowNode* head, string id)
     }
     return nullptr;
 }
+
+bool updateRecord(BorrowNode* head, string id, string newBorrower)
+{
+    BorrowNode* q = findRecord(head, id);
+    if(q == nullptr)
+    {
+        return false;
+    }
+    q->borrower = newBorrower;
+    return true;
+}
+
+bool deleteRecord(BorrowNode*& head, string id)
+{
+    BorrowNode* prev = nullptr;
+    BorrowNode* curr = head;
+    while(curr != nullptr)
+    {
+        if(curr->id == id)
+        {
+            if(curr == head)
+            {
+                head = curr->next;
+                delete curr;
+                return true;
+            }
+            prev->next = curr->next;
+            delete curr;
+            return true;
+        }
+        prev = curr;
+        curr = curr->next;
+    }
+    return false;
+}
+
+void clearList(BorrowNode*& head)
+{
+    while(head != nullptr)
+    {
+        BorrowNode* p = head;
+        head = head->next;
+        delete p;
+    }
+}
