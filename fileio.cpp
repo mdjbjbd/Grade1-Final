@@ -87,3 +87,29 @@ bool loadBorrowRecords(BorrowNode*& head, string filename)
     fin.close();
     return true;
 }
+
+bool saveBorrowRecords(BorrowNode* head, string filename)
+{
+    ofstream fout (filename);
+
+    if(!fout.is_open())
+    {
+        cout << "文件打开失败" << endl;
+        return false;
+    }
+
+    BorrowNode* p = head;
+    while(p != nullptr)
+    {
+        fout << p->id << '|'
+             << p->isbn << '|'
+             << p->borrower << '|'
+             << p->borrowDate << '|'
+             << p->dueDate << '|'
+             << p->returned << endl;
+        p = p->next;
+
+    }
+    fout.close();
+    return true;
+}
