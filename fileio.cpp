@@ -111,5 +111,87 @@ bool saveBorrowRecords(BorrowNode* head, string filename)
 
     }
     fout.close();
+    
+    if (!fout)
+    {
+        cout << "文件写入失败" << endl;
+        return false;
+    }
+
+    return true;
+}
+
+bool loadBooks(BookNode*& head, string filename)
+{
+    ifstream fin(filename);
+    if(!fin.is_open())
+    {
+        cout << "文件打开失败" << endl;
+        return false;
+    }
+
+    string line;
+
+    while(getline(fin, line))
+    {
+        stringstream ss(line);
+        
+        BookNode book{};
+        
+        getline(ss,book.isbn,'|');
+        getline(ss,book.title,'|');
+        getline(ss,book.author,'|');
+        getline(ss,book.press,'|');
+        getline(ss,book.category,'|');
+        
+        string total, available, borrowcount;
+
+        getline(ss, total, '|');
+        getline(ss, available, '|');
+        getline(ss, borrowcount, '|');
+
+        book.total = stoi(total);
+        book.available = stoi(available);
+        book.borrowCount = stoi(borrowcount);
+
+        addBook(head, book);
+
+    }    
+    fin.close();
+    return true;
+}
+
+bool saveBooks(BookNode* head, string filename)
+{
+    ofstream fout (filename);
+
+    if(!fout.is_open())
+    {
+        cout << "文件打开失败" << endl;
+        return false;
+    }
+
+    BookNode* p = head;
+    while(p != nullptr)
+    {
+        fout << p->isbn << '|'
+             << p->title << '|'
+             << p->author << '|'
+             << p->press<< '|'
+             << p->category << '|'
+             << p->total << '|'
+             << p->available << '|'
+             << p->borrowCount << endl;
+        p = p->next;
+
+    }
+    fout.close();
+    
+    if (!fout)
+    {
+        cout << "文件写入失败" << endl;
+        return false;
+    }
+
     return true;
 }
