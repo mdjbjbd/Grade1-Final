@@ -21,7 +21,7 @@
 
 ```bash
 # g++ 编译
-g++ -std=c++11 -o library main.cpp booklist.cpp borrowlist.cpp fileio.cpp ui.cpp
+g++ -std=c++11 -o library main.cpp booklist.cpp borrowlist.cpp fileio.cpp query.cpp
 
 # 运行
 ./library          # Linux / macOS

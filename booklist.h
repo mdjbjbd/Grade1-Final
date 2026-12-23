@@ -16,7 +16,7 @@ struct BookNode
     BookNode* next;          // 指向下一个结点
 };
 
-// ---------- 图书链表基本操作（写法仿照 borrowlist.h） ----------
+// ---------- 图书链表基本操作 ----------
 
 // 尾插一本新书
 void addBook(BookNode*& head, BookNode book);
